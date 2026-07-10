@@ -1,0 +1,24 @@
+[project]
+name = "macbro-backend"
+version = "0.1.0"
+description = "Backend API (Django + DRF) for the electronics e-commerce store"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.1,<5.2",
+    "djangorestframework>=3.15,<3.16",
+    "django-cors-headers>=4.4,<5",
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1.0,<2",
+    "gunicorn>=23.0,<24",
+    "djangorestframework-simplejwt>=5.3,<6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-django>=4.9,<5",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
